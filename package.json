@@ -52,16 +52,16 @@
     "test:render:runtime-artifacts": "node tests/render-runtime-artifact-audit.mjs"
   },
   "devDependencies": {
-    "@types/node": "latest",
-    "concurrently": "latest",
-    "tsx": "latest",
-    "typescript": "latest",
-    "vitest": "latest"
+    "@types/node": "22.20.8",
+    "concurrently": "10.1.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   },
   "dependencies": {
-    "express": "latest",
-    "cors": "latest",
-    "zod": "latest",
-    "pg": "latest"
+    "express": "5.3.0",
+    "cors": "2.8.6",
+    "zod": "3.25.76",
+    "pg": "8.23.1"
   }
 }
