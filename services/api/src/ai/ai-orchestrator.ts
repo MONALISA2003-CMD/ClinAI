@@ -1194,7 +1194,7 @@ export function registerAI(deps: Deps) {
   });
 
   app.post('/api/ai/compute', async (req: any, reply: any) => {
-    const body = z.object({ operation: z.string().min(2), inputs: z.record(z.any()) }).parse(req.body || {});
+    const body = z.object({ operation: z.string().min(2), inputs: z.record(z.string(), z.any()) }).parse(req.body || {});
     try { return { data: await intelligenceCompute(body.operation, body.inputs) }; } catch (e: any) { return reply.code(400).send({ error: e.message }); }
   });
 
@@ -1272,7 +1272,7 @@ ${body.text}`, { purpose: 'translate', patientId: body.patientId, mode: 'quick',
   app.get('/api/ai/languages', async () => ({ data: SUPPORTED_CLINAI_LANGUAGES.map(name => getLanguagePolicy(name)) }));
 
   app.post('/api/ai/ml/signal', async (req: any, reply: any) => {
-    const body = z.object({ rows: z.array(z.record(z.any())).min(4).max(5000), features: z.array(z.string()).min(1).max(50), target: z.string().default('label'), predict: z.record(z.any()).optional(), learningRate: z.number().positive().max(0.5).default(0.05), epochs: z.number().int().min(20).max(2000).default(300) }).parse(req.body || {});
+    const body = z.object({ rows: z.array(z.record(z.string(), z.any())).min(4).max(5000), features: z.array(z.string()).min(1).max(50), target: z.string().default('label'), predict: z.record(z.string(), z.any()).optional(), learningRate: z.number().positive().max(0.5).default(0.05), epochs: z.number().int().min(20).max(2000).default(300) }).parse(req.body || {});
     try { return { data: await intelligenceML(body) }; } catch (e:any) { return reply.code(400).send({ error: sanitizeClinAIResponse(e.message || 'Machine-learning analysis failed.') }); }
   });
 

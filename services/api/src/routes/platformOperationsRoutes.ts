@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const id = z.string().uuid();
-const json = z.record(z.any());
+const json = z.record(z.string(), z.any());
 
 export function registerPhase89FacilityPlatformRoutes(app:any,pool:any,deps:any){
   const {dbOrganizationId,dbUserId,requireAuthorizedWrite,dbAudit}=deps;
