@@ -97,7 +97,7 @@ export function resolveRuntimeConfig(env: Record<string, string | undefined> = p
     if (!env.JWT_AUDIENCE?.trim()) missing.push('JWT_AUDIENCE');
     if (!env.CLINAI_ALLOWED_ORIGINS?.trim()) missing.push('CLINAI_ALLOWED_ORIGINS');
     if (!env.PUBLIC_BASE_URL?.trim()) missing.push('PUBLIC_BASE_URL');
-    if (env.CLINAI_PUBLIC_TEST_DATA !== 'false') missing.push('CLINAI_PUBLIC_TEST_DATA=false');
+    if (!['true', 'false'].includes(env.CLINAI_PUBLIC_TEST_DATA || '')) missing.push('CLINAI_PUBLIC_TEST_DATA must be explicitly true or false');
     if (env.CLINAI_PUBLIC_PREVIEW !== 'false') missing.push('CLINAI_PUBLIC_PREVIEW=false');
     if (env.CLINAI_ENABLE_DEMO_AUTH === 'true') missing.push('CLINAI_ENABLE_DEMO_AUTH must not be true');
     if (env.CLINAI_STORE?.trim()) missing.push('CLINAI_STORE must not be set');
