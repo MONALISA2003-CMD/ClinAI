@@ -8,15 +8,15 @@
     "test:ai-multi": "node ../../tests/multi-model-ai-audit.mjs"
   },
   "dependencies": {
-    "fastify": "^5.3.0",
-    "@fastify/cors": "^11.0.0",
-    "@fastify/jwt": "^9.1.0",
-    "zod": "^3.25.0",
-    "pg": "^8.16.3"
+    "fastify": "^5.12.10",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.10",
+    "zod": "^3.25.76",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.8.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
     "@types/pg": "^8.15.5"
   },
   "version": "0.20.0"
